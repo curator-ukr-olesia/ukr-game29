@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таємниця козацької порохівниці</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: жива пригода для 11-річних — тепло, з гумором, але без сюсюкання.
+   IDEA: стара карта Дніпра, яку збирають по шматочках, як справжні шукачі скарбів.
+   PICTURE: степ, Дніпро й Січ на сході сонця; далі — карта, що відкривається за кожну станцію.
+   COLOUR and TYPE: синє небо, золоте збіжжя, червоний козацький жупан; Ruslan Display + Nunito.
+   LAYOUT: сцена-легенда, далі гра: картка станції ліворуч, карта й скарбничка праворуч; на телефоні — одна колонка. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf4,#0e1630);--ink:light-dark(#16213f,#eef1fb);--mut:light-dark(#4b5675,#aab3d1);--card:light-dark(#ffffff,#17234a);--line:light-dark(#dcd8c8,#2c3a6a);--blue:light-dark(#1f4fb5,#7aa2ff);--deep:#16307a;--gold:#f2b705;--red:light-dark(#c62828,#ff6b5e);--ok:light-dark(#1d7a3a,#5fd38a);--paper:light-dark(#f3e6c4,#3a3322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Ruslan Display",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--red);color:#fff;font-weight:800;padding:10px 22px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,#16307a 0%,#2a5bc4 60%,#3e78d8 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);color:#fff}
+.hero p{max-width:60ch;margin:0 0 1em;color:#e6ecff}
+.scene{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.hero .btn{background:var(--gold);color:#16213f;font-size:19px;padding:12px 28px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1;max-width:640px}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Таємниця козацької порохівниці</h1>
+   <p>Ваш клас на екскурсії на острові Хортиця. У траві під старим дубом хтось помічає мідну порохівницю, вкриту дивними знаками. Варто її торкнутися — здіймається вітер, шелестить ковила… і ви опиняєтеся у XVII столітті!</p>
+   <p>Поруч стоїть хлопчина у червоному жупані: «Я — джура Михайлик, учень козака. Щоб повернутися додому, треба зібрати сім шматків старої карти отамана. Кожен шматок відкриває літеру чарівного слова. Скажете слово — і порохівниця перенесе вас назад!»</p>
+   <div class="row"><button class="btn" id="startBtn">Вирушити в минуле</button><button class="btn alt" id="resumeBtn" hidden style="color:#fff;border-color:#9fb6ee">Продовжити подорож</button></div>
+  </div>
+  <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Світанок над Дніпром: степ, річка й козацька Січ за частоколом">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5bc4"/><stop offset=".7" stop-color="#f6c66a"/><stop offset="1" stop-color="#f7d98b"/></linearGradient>
+    <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6fd1"/><stop offset="1" stop-color="#5b98ea"/></linearGradient>
+    <linearGradient id="fld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b23a"/><stop offset="1" stop-color="#b9861c"/></linearGradient>
+   </defs>
+   <rect width="640" height="400" fill="url(#sky)"/>
+   <circle cx="470" cy="210" r="58" fill="#ffe59a"/><circle cx="470" cy="210" r="42" fill="#fff2c4"/>
+   <path d="M0 240 Q160 200 320 232 T640 222 V400 H0Z" fill="#c99a2e"/>
+   <path d="M0 268 Q200 236 360 262 T640 256 V400 H0Z" fill="url(#fld)"/>
+   <path d="M0 330 C140 300 260 352 380 322 S560 300 640 316 V360 C540 350 420 372 330 362 S120 352 0 372Z" fill="url(#riv)"/>
+   <path d="M60 340 C160 326 240 352 330 338" stroke="#cfe1ff" stroke-width="3" fill="none" opacity=".7"/>
+   <ellipse cx="500" cy="334" rx="70" ry="10" fill="#7a9a3c"/>
+   <!-- Січ -->
+   <g transform="translate(120 172)">
+    <rect x="0" y="62" width="230" height="10" fill="#6b4a22"/>
+    <g fill="#8a5d2b" stroke="#5a3b18" stroke-width="2"><path id="kol" d="M0 72V30l6-10 6 10v42z"/>
+     <use href="#kol" x="14"/><use href="#kol" x="28"/><use href="#kol" x="42"/><use href="#kol" x="56"/><use href="#kol" x="70"/><use href="#kol" x="84"/><use href="#kol" x="98"/><use href="#kol" x="112"/><use href="#kol" x="126"/><use href="#kol" x="140"/><use href="#kol" x="154"/><use href="#kol" x="168"/><use href="#kol" x="182"/><use href="#kol" x="196"/><use href="#kol" x="210"/></g>
+    <rect x="86" y="-10" width="50" height="40" fill="#f4efe2"/><rect x="86" y="-10" width="12" height="40" fill="#ddd3bd"/>
+    <path d="M84 -10 Q111 -50 138 -10Z" fill="#2f8f4a"/><path d="M111 -48v-22M104 -62h14" stroke="#e8b931" stroke-width="3"/>
+    <path d="M150 18h40l-20-22z" fill="#9c2a22"/><rect x="154" y="18" width="32" height="22" fill="#f4efe2"/>
+    <path d="M30 16h40l-20-20z" fill="#9c2a22"/><rect x="34" y="16" width="32" height="24" fill="#f4efe2"/>
+   </g>
+   <!-- чайка на воді -->
+   <g transform="translate(400 318)"><path d="M0 8 Q40 22 80 8 L74 0 H6Z" fill="#5a3b18"/><rect x="38" y="-34" width="3" height="36" fill="#5a3b18"/><path d="M41 -32 L66 -8 H41Z" fill="#f4efe2"/></g>
+   <g stroke="#8a6416" stroke-width="2" fill="none"><path d="M30 300q4-14 8 0M44 304q4-16 8 0M560 290q4-14 8 0M580 296q4-14 8 0M600 288q4-12 8 0"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.rules .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rules h2{grid-column:1/-1;font-size:28px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rule b{display:block;margin:6px 0 2px}
+.rule p{margin:0;color:var(--mut);font-size:15px}
+.ico{width:40px;height:40px}
+@media(max-width:860px){.rules .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.rules .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band rules" id="rules">
+ <div class="wrap">
+  <h2>Що ви отримаєте в дорозі</h2>
+  <div class="rule"><svg class="ico" viewBox="0 0 40 40"><circle cx="13" cy="20" r="9" fill="none" stroke="#f2b705" stroke-width="5"/><path d="M22 20h15M31 20v7M36 20v5" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/></svg><b>Ключ</b><p>за кожну правильну відповідь з першої спроби. На старті Михайлик дарує 2 ключі.</p></div>
+  <div class="rule"><svg class="ico" viewBox="0 0 40 40"><path d="M5 8l10-3 10 3 10-3v27l-10 3-10-3-10 3z" fill="#f3e6c4" stroke="#8a6416" stroke-width="2"/><path d="M15 5v27M25 8v27" stroke="#8a6416" stroke-width="2"/><path d="M7 22c6-6 12 4 26-6" stroke="#1f4fb5" stroke-width="3" fill="none"/></svg><b>Шматок карти</b><p>за кожну пройдену станцію. Сім шматків — уся карта.</p></div>
+  <div class="rule"><svg class="ico" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#c62828"/><text x="20" y="28" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Nunito">Х</text></svg><b>Літера</b><p>кожна станція дає одну літеру чарівного слова, що поверне вас додому.</p></div>
+  <div class="rule"><svg class="ico" viewBox="0 0 40 40"><path d="M10 6h20v6c0 6-6 6-6 12v4h-8v-4c0-6-6-6-6-12z" fill="#f2b705"/><rect x="15" y="30" width="10" height="5" rx="2" fill="#8a6416"/></svg><b>Порада характерника</b><p>якщо застрягли, обміняйте 1 ключ на підказку мудрого діда Остапа.</p></div>
+ </div>
+</section>
+
+<style>
+#game .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(20,30,70,.08)}
+.stn{color:var(--mut);font-weight:800;font-size:15px;margin:0 0 4px}
+.card h2{font-size:clamp(26px,3.4vw,36px);color:var(--blue)}
+.say{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:14px;margin:0 0 18px}
+.say svg{flex:none;width:52px;height:52px}
+.say p{margin:0}
+.qn{font-size:15px;color:var(--mut);font-weight:700;margin:0 0 6px}
+.q{font-size:20px;font-weight:800;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{background:transparent;color:var(--ink);border-color:var(--line);text-align:left;padding:10px 16px;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.mrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:8px;border-radius:12px;border:2px solid transparent}
+.mrow.bad{border-color:var(--red)}.mrow.ok{border-color:var(--ok)}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.seq{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+.seq li{counter-increment:s;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:600}
+.seq li::before{content:counter(s) ". ";font-weight:800;color:var(--blue)}
+.fb{margin:16px 0 0;padding:14px;border-radius:14px;display:none}
+.fb.show{display:block}.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.fb.bad{background:color-mix(in srgb,var(--red) 12%,transparent)}
+.fb p{margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px;display:none}
+.hint.show{display:block}
+.win{text-align:center}
+.win .big{font-family:"Ruslan Display",serif;font-size:clamp(64px,10vw,96px);color:var(--red);line-height:1;margin:8px 0}
+@media(max-width:860px){#game .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}#game aside{display:contents}.hud{order:-1;margin:0!important}.mapbox{max-width:640px;width:100%;align-self:center}}
+@media(max-width:520px){.mrow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="game" hidden>
+ <div class="wrap">
+  <article class="card" id="card" aria-live="polite"></article>
+  <aside>
+   <style>
+   .hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+   .hud div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+   .hud b{display:block;font-size:26px;line-height:1.1;color:var(--blue)}
+   .hud span{font-size:13px;color:var(--mut)}
+   .mapbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+   .mapbox h3{font-size:20px;margin:0 0 8px}
+   #map{width:100%;height:auto;display:block;border-radius:12px}
+   .fog{transition:opacity .9s ease}
+   .fog.gone{opacity:0;pointer-events:none}
+   .cur{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+   @keyframes pulse{50%{transform:scale(1.35)}}
+   .word{display:flex;gap:6px;justify-content:center;margin-top:12px}
+   .word span{flex:1 1 0;max-width:38px;height:44px;display:grid;place-items:center;border-radius:10px;font-weight:800;font-size:22px;border:2px dashed var(--line);color:var(--mut)}
+   .word span.got{background:var(--red);border:2px solid var(--red);color:#fff}
+   @media(max-width:420px){.word{gap:4px}.word span{height:40px;font-size:19px}.hud b{font-size:22px}}
+   </style>
+   <div class="hud"><div><b id="hKeys">2</b><span>ключі</span></div><div><b id="hMap">0/7</b><span>шматки карти</span></div><div><b id="hSt">1</b><span>станція</span></div></div>
+   <div class="mapbox">
+    <h3>Карта отамана</h3>
+    <svg id="map" viewBox="0 0 700 400" role="img" aria-label="Карта шляху Дніпром від Дикого Поля до Хортиці, сім частин">
+     <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9b88a"/><path d="M0 0v10" stroke="#b5a271" stroke-width="4"/></pattern></defs>
+     <rect width="700" height="400" fill="#f3e6c4"/>
+     <path d="M0 210 C80 150 140 260 220 220 S360 140 430 200 S560 290 620 222 S690 200 700 205" stroke="#4a86de" stroke-width="22" fill="none" stroke-linecap="round"/>
+     <path d="M0 210 C80 150 140 260 220 220 S360 140 430 200 S560 290 620 222 S690 200 700 205" stroke="#a9c9f3" stroke-width="3" fill="none" stroke-dasharray="10 14"/>
+     <g stroke="#6b5b3a" stroke-width="3" stroke-linecap="round"><path d="M140 218l10 16M158 214l10 16M176 216l10 16"/></g>
+     <ellipse cx="652" cy="214" rx="34" ry="11" fill="#86a64a" stroke="#5b7a2a" stroke-width="2"/>
+     <g transform="translate(628 130)" fill="#8a5d2b"><rect x="0" y="20" width="48" height="22"/><path d="M0 20l6-10 6 10 6-10 6 10 6-10 6 10 6-10 6 10z"/><path d="M18 8 Q24 -6 30 8Z" fill="#2f8f4a"/></g>
+     <g fill="#8a6416" opacity=".6"><path d="M40 330q4-14 8 0M60 336q4-14 8 0M260 320q4-14 8 0M480 120q4-14 8 0M300 90q4-14 8 0"/></g>
+     <g font-family="Nunito" font-weight="800" font-size="17" fill="#5a4520">
+      <text x="50" y="96" text-anchor="middle">Дике Поле</text><text x="155" y="300" text-anchor="middle">Пороги</text><text x="250" y="110" text-anchor="middle">Брама</text><text x="350" y="300" text-anchor="middle">Курінь</text><text x="450" y="110" text-anchor="middle">Церква</text><text x="550" y="330" text-anchor="middle">Пристань</text><text x="652" y="262" text-anchor="middle">Хортиця</text>
+     </g>
+     <g id="dots"></g>
+     <g id="fogs"></g>
+     <rect width="700" height="400" fill="none" stroke="#8a6416" stroke-width="6"/>
+    </svg>
+    <div class="word" id="word"></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<style>
+#final .card{max-width:760px;margin:0 auto;text-align:center}
+#final h2{font-size:clamp(28px,4vw,44px);color:var(--red)}
+.inp{font:inherit;font-size:22px;font-weight:800;text-align:center;letter-spacing:.1em;min-height:52px;width:min(320px,100%);border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase}
+.cert{border:4px double var(--gold);border-radius:18px;padding:24px;margin-top:18px;background:var(--paper)}
+.cert h3{font-size:clamp(24px,3.4vw,34px);color:var(--blue)}
+.cert .nm{font-size:26px;font-weight:800;margin:6px 0}
+#nameInp{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.teach{max-width:760px;margin:24px auto 0;color:var(--mut);font-size:15px;text-align:left}
+.teach summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band" id="final" hidden>
+ <div class="wrap">
+  <article class="card" id="fcard"></article>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <details class="teach">
+  <summary>Для вчителя: як провести квест</summary>
+  <p>Квест розрахований на 25–35 хвилин. Можна грати всім класом на проєкторі (учні голосують за відповідь піднятими руками) або в групах по 3–4 особи за окремими пристроями. Кожна станція перевіряє одну тему: хто такі козаки, де жили, устрій Січі, побут, звичаї, військова справа, культура. Після кожної відповіді з'являється коротке пояснення — його варто прочитати вголос. Прогрес зберігається в цьому браузері, тож гру можна продовжити на наступному уроці.</p>
+ </details>
+</section>
+
+<script>
+{
+const S=[
+{name:"Степовий шлях",place:"Дике Поле",letter:"Х",
+ say:"Ми в Дикому Полі — так колись називали безкраї степи на півдні України. Тут не було ні панів, ні замків, лише трава вище за коня. Саме сюди приходили сміливці, які згодом стали козаками.",
+ qs:[
+ {t:"choice",q:"Що означає слово «козак»?",o:["Вільна, незалежна людина","Багатий купець","Королівський стражник","Рибалка з Дніпра"],a:0,h:"Подумай, чого найбільше шукали люди, які тікали в степ.",e:"Слово «козак» прийшло з тюркських мов і означає «вільна, незалежна людина». Воля була для козаків найдорожчою."},
+ {t:"choice",q:"Чому люди тікали в Дике Поле?",o:["Щоб шукати там золото","Щоб утекти від панської неволі й утисків","Бо так наказав король","Щоб відпочити влітку"],a:1,h:"У селах селяни мусили тяжко працювати на пана.",e:"Селяни й міщани тікали від панщини та несправедливості. У степу вони ставали вільними людьми, хоч життя там було небезпечним."},
+ {t:"tf",q:"Правда чи ні: козаками ставали лише багаті шляхтичі.",a:1,h:"Згадай, від кого тікали люди в степ.",e:"Неправда! Козаками ставали люди різного походження: селяни, міщани, шляхтичі. На Січі всі були рівні."}]},
+{name:"Дніпрові пороги",place:"Пороги",letter:"О",
+ say:"Чуєш, як реве вода? Це дніпрові пороги — кам'яні гряди впоперек річки. Чужинцям їх не пройти, а козаки знали тут кожен камінь. Тому й оселилися за ними.",
+ qs:[
+ {t:"choice",q:"Де розташовувалася Запорозька Січ?",o:["У Карпатських горах","У Києві","За порогами Дніпра","На березі Балтійського моря"],a:2,h:"Підказка вже в назві: «Запорозька».",e:"Запорозька Січ була за порогами Дніпра — звідси й назва «Запоріжжя», тобто земля «за порогами»."},
+ {t:"choice",q:"Звідки походить назва «Січ»?",o:["Її заснували в січні","Від слова «сікти» — укріплення з посічених дерев","Там січе дощ","Так звали першого отамана"],a:1,h:"Як козаки будували захист навколо табору?",e:"Назва походить від слова «сікти»: козаки рубали дерева й робили з них засіки — оборонні загорожі."},
+ {t:"choice",q:"На якому дніпровському острові (біля нього) виникла одна з перших Січей?",o:["Хортиця","Зміїний","Джарилгач","Кріт"],a:0,h:"Саме на цьому острові ви знайшли порохівницю!",e:"Так! Князь Дмитро Вишневецький, якого в піснях звуть Байдою, збудував укріплення на Малій Хортиці біля острова Хортиця. Сьогодні там Національний заповідник."}]},
+{name:"Січова брама",place:"Брама",letter:"Р",
+ say:"Ось і брама Січі! Тут усе влаштовано за порядком: є старшина, є курені, а головні справи вирішують усі козаки разом на раді.",
+ qs:[
+ {t:"match",q:"З'єднай посаду з її обов'язками.",p:[["Кошовий отаман","керував усім Військом Запорозьким"],["Військовий писар","вів записи й листування"],["Військовий суддя","розбирав суперечки й судив"],["Осавул","стежив за порядком, допомагав отаманові"]],h:"«Писар» — від слова «писати», «суддя» — від слова «суд».",e:"Усі ці люди — козацька старшина. Їх обирали козаки, а не призначали згори."},
+ {t:"choice",q:"Як називали житло, де жили козаки, і водночас загін, до якого вони належали?",o:["Хата","Курінь","Намет","Замок"],a:1,h:"Це слово ти бачиш на карті отамана.",e:"Курінь — це і велика дерев'яна казарма, і військовий підрозділ. На Січі було 38 куренів, кожен мав свого курінного отамана."},
+ {t:"choice",q:"Хто обирав кошового отамана?",o:["Польський король","Турецький султан","Усі козаки на раді","Найбагатший козак"],a:2,h:"На Січі всі були рівні.",e:"Отамана обирали всі козаки на загальній раді. Якщо отаман керував погано, його могли переобрати."}]},
+{name:"Курінний казан",place:"Курінь",letter:"Т",
+ say:"Пахне кашею! Заходьте до куреня, кухар саме зварив обід. Подивіться, як козаки одягаються, що їдять і як живуть.",
+ qs:[
+ {t:"choice",q:"Як називається улюблена козацька страва — густа пшоняна каша з салом?",o:["Куліш","Деруни","Голубці","Узвар"],a:0,h:"Її варили у великому казані просто неба.",e:"Куліш! Його варили в казані на вогнищі, а їли всім куренем, сидячи разом."},
+ {t:"match",q:"З'єднай назву з тим, що вона означає.",p:[["Шаровари","дуже широкі штани"],["Жупан","довгий верхній одяг"],["Оселедець","пасмо волосся на поголеній голові"],["Пояс","довгий тканий кушак, яким обвивали стан"]],h:"«Оселедець» — не лише риба!",e:"Широкі шаровари, яскравий жупан, пояс і чуб-оселедець — так виглядав справжній запорожець."},
+ {t:"tf",q:"Правда чи ні: на Січі козаки жили разом із дружинами й дітьми.",a:1,h:"Січ була військовим табором.",e:"Неправда. Жінок на Січ не пускали — це був суворий звичай. Одружені козаки жили з родинами на хуторах і зимівниках поза Січчю."}]},
+{name:"Покровська церква",place:"Церква",letter:"И",
+ say:"Біля церкви збирається рада. Козаки шанують давні звичаї, і порушувати їх не можна нікому — навіть отаманові.",
+ qs:[
+ {t:"choice",q:"Яке свято козаки вважали своїм головним?",o:["Івана Купала","Покрову Пресвятої Богородиці","Масницю","Новий рік"],a:1,h:"Подивись на назву цієї станції.",e:"Покрова! Козаки вірили, що Богородиця своїм покровом береже їх. Головна церква Січі була Покровська."},
+ {t:"choice",q:"Що старі козаки робили з новообраним отаманом?",o:["Дарували йому золоту корону","Мазали голову землею чи багном, щоб пам'ятав, з кого вийшов","Садили на коня задом наперед","Відправляли на рік у похід"],a:1,h:"Звичай мав нагадати, що отаман — такий самий козак, як усі.",e:"Отаманові мазали голову землею, щоб він не загордився й пам'ятав: влада йому дана товариством."},
+ {t:"order",q:"Розстав по порядку, як новачок ставав козаком.",o:["Прийти на Січ і сказати, що хоче стати козаком","Відповісти кошовому, що вірить у Бога, і перехреститися","Вибрати собі курінь","Отримати нове козацьке прізвисько"],h:"Спершу треба дійти до Січі, а прізвисько дають наприкінці.",e:"Так! Від новачка вимагали віри та бажання служити товариству. А ще часто давали прізвисько — Нечуй-Вітер, Перебийніс, Голота."}]},
+{name:"Козацька пристань",place:"Пристань",letter:"Ц",
+ say:"На пристані козаки лагодять човни перед морським походом. Подивіться, яка зброя в них є і як вони боронилися в степу.",
+ qs:[
+ {t:"choice",q:"Як називалися легкі козацькі човни для морських походів?",o:["Галери","Каравели","Чайки","Байдарки"],a:2,h:"Як пташка над морем!",e:"Чайки — швидкі човни, видовбані з дерева. В одну чайку сідало 50–70 козаків."},
+ {t:"choice",q:"Навіщо борти чайки обв'язували товстими пучками очерету?",o:["Для краси","Щоб човен не тонув і краще тримався на хвилях","Щоб ловити рибу","Щоб ховати там їжу"],a:1,h:"Очерет дуже легкий і не тоне.",e:"Очерет тримав чайку на воді навіть під час бурі й захищав від куль."},
+ {t:"match",q:"З'єднай слово з поясненням.",p:[["Шабля","вигнута гостра холодна зброя"],["Самопал","козацька рушниця"],["Табір","коло з возів для оборони в степу"],["Булава","знак влади отамана чи гетьмана"]],h:"Самопал «сам палить», а булава — серед козацьких клейнодів.",e:"Булава, бунчук, корогва й печатка — це клейноди, знаки влади Війська Запорозького."}]},
+{name:"Вогнище кобзаря",place:"Хортиця",letter:"Я",
+ say:"Вечір. Біля вогнища сидить сивий кобзар і співає про славні походи. Остання станція — і карта буде цілою!",
+ qs:[
+ {t:"choice",q:"Як називали народних співців, які співали думи, граючи на кобзі?",o:["Кобзарі","Скоморохи","Лицарі","Писарі"],a:0,h:"Інструмент підказує відповідь.",e:"Кобзарі зберігали пам'ять про козацькі подвиги в думах і піснях. Їх поважали всі."},
+ {t:"choice",q:"Як називається швидкий, запальний козацький танець?",o:["Вальс","Гопак","Полька","Менует"],a:1,h:"Під час нього вигукують «Гоп!»",e:"Гопак! Його стрибки й присядки розвивали силу та спритність, потрібні у бою."},
+ {t:"tf",q:"Правда чи ні: Козак Мамай — популярний образ на народних картинах: козак сидить, грає на кобзі, а поруч — його кінь.",a:0,h:"Цей образ малювали на стінах хат по всій Україні.",e:"Правда! Козак Мамай — улюблений герой народного малярства, символ козацької мудрості й волі."}]}
+];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RAW=["Х","О","Р","Т","И","Ц","Я"];
+let G={st:0,q:0,keys:2,first:true,got:[],done:false};
+let cur=null,seq=[],hinted=false;
+const save=()=>{try{localStorage.setItem("kozak-quest",JSON.stringify(G))}catch(e){}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem("kozak-quest"));if(v&&typeof v.st==="number")return v}catch(e){}return null};
+const AV='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#1f4fb5"/><circle cx="26" cy="30" r="13" fill="#f2c9a0"/><path d="M13 24q13-16 26 0z" fill="#c62828"/><path d="M26 10q8 2 6 12" stroke="#5a3b18" stroke-width="3" fill="none"/><circle cx="21" cy="30" r="1.8" fill="#16213f"/><circle cx="31" cy="30" r="1.8" fill="#16213f"/><path d="M20 36q6 4 12 0" stroke="#16213f" stroke-width="2" fill="none"/></svg>';
+
+function drawMap(){
+ let d="",f="";
+ const ys=[175,238,196,168,215,262,214];
+ for(let i=0;i<7;i++){
+  const x=50+100*i,done=i<G.got.length,now=i===G.st&&!G.done;
+  d+=`<circle cx="${x}" cy="${ys[i]}" r="13" fill="${done?"#c62828":"#fff"}" stroke="#16307a" stroke-width="3" class="${now?"cur":""}"/><text x="${x}" y="${ys[i]+5}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="${done?"#fff":"#16307a"}">${i+1}</text>`;
+  f+=`<g class="fog ${done?"gone":""}"><rect x="${100*i}" y="0" width="100" height="400" fill="url(#hatch)" stroke="#8a6416" stroke-width="1"/><text x="${x}" y="215" text-anchor="middle" font-family="Ruslan Display,serif" font-size="44" fill="#8a6416">?</text></g>`;
+ }
+ $("dots").innerHTML=d;$("fogs").innerHTML=f;
+ $("word").innerHTML=RAW.map((l,i)=>`<span class="${i<G.got.length?"got":""}">${i<G.got.length?l:""}</span>`).join("");
+ $("hKeys").textContent=G.keys;$("hMap").textContent=G.got.length+"/7";$("hSt").textContent=Math.min(G.st+1,7);
+}
+
+function showQ(){
+ const s=S[G.st],q=s.qs[G.q];cur=q;seq=[];hinted=false;
+ let body="";
+ if(q.t==="choice"){body=`<div class="opts">${shuf(q.o.map((t,i)=>({t,i}))).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join("")}</div>`}
+ else if(q.t==="tf"){body=`<div class="opts" style="grid-template-columns:1fr 1fr"><button class="opt" data-i="0">Правда</button><button class="opt" data-i="1">Неправда</button></div>`}
+ else if(q.t==="match"){const r=shuf(q.p.map(p=>p[1]));body=q.p.map((p,i)=>`<div class="mrow" id="mr${i}"><b>${p[0]}</b><select id="ms${i}" aria-label="${p[0]}"><option value="">— обери —</option>${r.map(x=>`<option>${x}</option>`).join("")}</select></div>`).join("")+`<div class="acts"><button class="btn" id="chk">Перевірити</button></div>`}
+ else{body=`<ol class="seq" id="seq"></ol><div class="opts" id="pool">${shuf(q.o.map((t,i)=>({t,i}))).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join("")}</div><div class="acts"><button class="btn alt" id="rst">Почати спочатку</button><button class="btn" id="chk" disabled>Перевірити</button></div>`}
+ $("card").innerHTML=`<p class="stn">Станція ${G.st+1} з 7 · ${s.place}</p><h2>${s.name}</h2>
+ ${G.q===0?`<div class="say">${AV}<p><b>Михайлик:</b> ${s.say}</p></div>`:""}
+ <p class="qn">Завдання ${G.q+1} з 3</p><p class="q">${q.q}</p>${body}
+ <div class="hint" id="hint"><b>Дід Остап радить:</b> ${q.h}</div>
+ <div class="fb" id="fb"></div>
+ <div class="acts"><button class="btn alt" id="hBtn" ${G.keys<1?"disabled":""}>Порада характерника (−1 ключ)</button></div>`;
+ G.first=true;bindQ();drawMap();save();
+}
+
+function bindQ(){
+ const q=cur,card=$("card");
+ $("hBtn").onclick=()=>{if(hinted||G.keys<1)return;G.keys--;hinted=true;G.first=false;$("hint").classList.add("show");$("hBtn").disabled=true;drawMap();save()};
+ if(q.t==="choice"||q.t==="tf"){card.querySelectorAll(".opts .opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;
+   if(ok){b.classList.add("ok");card.querySelectorAll(".opts .opt").forEach(x=>x.disabled=true);right()}else{b.classList.add("bad");b.disabled=true;wrong()}})}
+ if(q.t==="match"){$("chk").onclick=()=>{let all=true;q.p.forEach((p,i)=>{const v=$("ms"+i).value,r=$("mr"+i);const ok=v===p[1];r.classList.toggle("ok",ok);r.classList.toggle("bad",!ok);if(!ok)all=false});
+   if(all){$("chk").disabled=true;q.p.forEach((p,i)=>$("ms"+i).disabled=true);right()}else wrong("Червоні рядки з'єднано неправильно. Спробуй змінити саме їх.")}}
+ if(q.t==="order"){const pool=$("pool");
+   pool.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{seq.push(+b.dataset.i);b.disabled=true;b.style.visibility="hidden";
+     $("seq").innerHTML=seq.map(i=>`<li>${q.o[i]}</li>`).join("");$("chk").disabled=seq.length<q.o.length});
+   $("rst").onclick=()=>{seq=[];$("seq").innerHTML="";pool.querySelectorAll(".opt").forEach(b=>{b.disabled=false;b.style.visibility=""});$("chk").disabled=true;$("fb").className="fb"};
+   $("chk").onclick=()=>{if(seq.every((v,i)=>v===i)){$("chk").disabled=true;$("rst").disabled=true;right()}else{wrong("Порядок трохи не той. Натисни «Почати спочатку» і спробуй ще раз.")}}}
+}
+
+function wrong(msg){
+ G.first=false;const fb=$("fb");
+ fb.className="fb show bad";fb.innerHTML=`<p><b>Майже!</b> ${msg||"Подумай ще раз — у тебе все вийде."}</p>`;save();
+}
+function right(){
+ const fb=$("fb");let bonus="";
+ if(G.first){G.keys++;bonus=" <b>+1 ключ</b> за відповідь з першої спроби!"}
+ const last=G.q===2;
+ fb.className="fb show ok";fb.innerHTML=`<p><b>Правильно!</b>${bonus}</p><p>${cur.e}</p><div class="acts"><button class="btn" id="next">${last?"Отримати шматок карти":"Далі"}</button></div>`;
+ $("hBtn").disabled=true;drawMap();save();
+ $("next").onclick=()=>{if(last)stationWin();else{G.q++;showQ()}};$("next").focus();
+}
+
+function stationWin(){
+ const s=S[G.st];G.got.push(s.letter);drawMap();
+ const fin=G.got.length===7;
+ $("card").innerHTML=`<div class="win"><p class="stn">Станцію ${G.st+1} пройдено!</p><h2>Шматок карти №${G.st+1} — ваш!</h2>
+ <p>На звороті шматка вирізьблено літеру:</p><div class="big">${s.letter}</div>
+ <div class="say" style="text-align:left">${AV}<p><b>Михайлик:</b> ${fin?"Усі сім шматків зібрано! Тепер складіть із літер чарівне слово.":"Молодці! Ховайте шматок у торбу — вирушаємо далі."}</p></div>
+ <button class="btn" id="go">${fin?"Скласти чарівне слово":"До станції "+(G.st+2)}</button></div>`;
+ G.st++;G.q=0;if(fin){G.done=true;G.st=6}save();drawMap();
+ $("go").onclick=()=>{fin?final():showQ();$("game").scrollIntoView({behavior:"smooth",block:"start"})};$("go").focus();
+}
+
+function rank(k){return k>=18?"Козак-характерник":k>=12?"Славний запорожець":"Завзятий джура"}
+function final(){
+ $("game").hidden=true;$("final").hidden=false;
+ const mix=shuf(RAW);
+ $("fcard").innerHTML=`<h2>Чарівне слово</h2><p>Ось сім літер із карти. Складіть із них назву місця, де ви знайшли порохівницю, — острова, з яким пов'язана одна з перших Січей.</p>
+ <div class="word" style="margin:14px 0 18px">${mix.map(l=>`<span class="got">${l}</span>`).join("")}</div>
+ <form id="wf"><input class="inp" id="wInp" autocomplete="off" aria-label="Чарівне слово" maxlength="12"><div class="acts" style="justify-content:center"><button class="btn">Промовити слово</button></div></form>
+ <div class="fb" id="wfb"></div><div id="cert"></div>`;
+ $("wf").onsubmit=e=>{e.preventDefault();const v=$("wInp").value.trim().toUpperCase().replace(/I/g,"І");
+  if(v==="ХОРТИЦЯ"){$("wfb").className="fb show ok";$("wfb").innerHTML="<p><b>ХОРТИЦЯ!</b> Порохівниця засяяла, вітер підхопив вас — і ви знову під старим дубом, у наш час. Але тепер ви знаєте про козаків набагато більше!</p>";$("wf").hidden=true;cert()}
+  else{$("wfb").className="fb show bad";$("wfb").innerHTML="<p>Порохівниця мовчить… Перевір літери: слово починається на «Х» і закінчується на «Я».</p>"}};
+ $("wInp").focus();
+}
+function cert(){
+ const k=G.keys;
+ $("cert").innerHTML=`<div class="cert"><p class="stn">Грамота Війська Запорозького</p><h3>${rank(k)}</h3>
+ <p>Цією грамотою засвідчуємо, що</p><p class="nm" id="nmOut">мандрівник у часі</p>
+ <p>пройшов усі сім станцій, зібрав карту отамана й заслужив <b>${k}</b> ${k%10===1&&k%100!==11?"ключ":(k%10>=2&&k%10<=4&&(k%100<12||k%100>14)?"ключі":"ключів")}.</p>
+ <p><label for="nameInp">Впиши своє ім'я: </label><input id="nameInp" maxlength="40"></p>
+ <div class="acts" style="justify-content:center"><button class="btn alt" id="cp">Скопіювати результат</button><button class="btn" id="again">Пройти ще раз</button></div><p id="cpMsg" style="font-size:14px;color:var(--mut);margin:6px 0 0"></p></div>`;
+ $("nameInp").oninput=e=>{$("nmOut").textContent=e.target.value.trim()||"мандрівник у часі"};
+ $("cp").onclick=async()=>{const t=`Квест «Таємниця козацької порохівниці»: ${$("nmOut").textContent} — ${rank(k)}, ключів: ${k} із 23.`;
+  try{await navigator.clipboard.writeText(t);$("cpMsg").textContent="Скопійовано!"}catch(e){$("cpMsg").textContent=t}};
+ $("again").onclick=()=>{G={st:0,q:0,keys:2,first:true,got:[],done:false};save();$("final").hidden=true;$("game").hidden=false;showQ();$("game").scrollIntoView({behavior:"smooth"})};
+}
+
+function start(fresh){
+ if(fresh)G={st:0,q:0,keys:2,first:true,got:[],done:false};
+ $("game").hidden=false;$("final").hidden=true;
+ if(G.done){final();return}
+ showQ();$("game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+const old=load();
+if(old&&(old.got.length||old.q)){G=old;$("resumeBtn").hidden=false;$("startBtn").textContent="Почати заново"}
+$("startBtn").onclick=()=>start(true);
+$("resumeBtn").onclick=()=>start(false);
+drawMap();
+}
+</script>
+</body>
+</html>
